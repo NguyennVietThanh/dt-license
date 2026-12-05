@@ -1,6 +1,6 @@
 /* sw.js - cho app chạy KHÔNG CẦN MẠNG sau lần mở đầu. Đổi CACHE (cùng APP_VERSION
  * trong lic.js) mỗi lần sửa app để iPhone nạp bản mới. */
-var CACHE = 'dtlic-1.0.0';
+var CACHE = 'dtlic-1.0.1';
 var FILES = ['./', 'index.html', 'app.css', 'lic.js', 'app.js', 'manifest.webmanifest',
   'icon-180.png', 'icon-192.png', 'icon-512.png'];
 

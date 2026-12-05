@@ -47,14 +47,23 @@
     return Promise.resolve(fallback());
   }
 
-  function pasteInto(el, transform) {
+  // iPhone hiện bong bóng "Dán" - phải bấm vào đó; không bấm / bị chặn thì báo cách dán tay.
+  function pasteInto(el, transform, msgId) {
+    function fail() {
+      el.focus();
+      if (msgId) msg(msgId, 'iPhone chưa dán được tự động. Giữ ngón tay vào ô bên trên → chọn "Dán".', 'err');
+    }
     if (navigator.clipboard && navigator.clipboard.readText) {
       navigator.clipboard.readText().then(function (t) {
+        if (!String(t || '').trim()) {
+          if (msgId) msg(msgId, 'Bộ nhớ tạm đang trống - chưa sao chép gì. Quét lại mã QR khoá và bấm "Sao chép mã khoá".', 'err');
+          return;
+        }
         el.value = transform ? transform(t) : t;
         el.dispatchEvent(new Event('input'));
-      }, function () { el.focus(); });
+      }, fail);
     } else {
-      el.focus();
+      fail();
     }
   }
 
@@ -70,6 +79,7 @@
       try { history.replaceState(null, '', location.pathname + location.search); } catch (e) { location.hash = ''; }
       if (!standalone()) { openNhan(m[1]); return; }
       $('caiMa').value = m[1];
+      trangThaiMa();
     }
     route();
   }
@@ -86,6 +96,7 @@
 
   function openNhan(code) {
     nhanCode = code;
+    $('nhanMa').value = code;
     show('scrNhan');
   }
 
@@ -145,17 +156,40 @@
   });
   on('nhanDungLuon', 'click', function () {
     $('caiMa').value = nhanCode;
+    trangThaiMa();
     $('goiYCai').hidden = false;
     show('scrCai');
   });
 
   // --- cài khoá ----------------------------------------------------------------
 
-  on('caiDan', 'click', function () { pasteInto($('caiMa')); });
+  // Báo ngay dưới ô: đã có mã đúng chưa (khỏi bấm Cài khoá mới biết).
+  function trangThaiMa() {
+    var v = $('caiMa').value, code = L.blobTextFrom(v);
+    if (!v.trim()) { $('caiMaTT').textContent = ''; $('caiMaTT').className = 'hint'; return ''; }
+    if (code) {
+      $('caiMaTT').textContent = 'Đã có mã khoá (' + code.length + ' ký tự).';
+      $('caiMaTT').className = 'hint ok';
+    } else if (/nguyennvietthanh\.github\.io\/dt-license\/?\s*$/i.test(v.trim())) {
+      $('caiMaTT').textContent = 'Đây là link CÀI APP (mã QR Bước 1), không phải mã khoá. Quét mã QR hiện ra sau khi bấm "Tạo mã QR khoá".';
+      $('caiMaTT').className = 'hint warn';
+    } else {
+      $('caiMaTT').textContent = 'Chữ dán vào không phải mã khoá. Quét lại mã QR khoá trên máy tính.';
+      $('caiMaTT').className = 'hint warn';
+    }
+    return code;
+  }
+  on('caiMa', 'input', function () { trangThaiMa(); msg('caiTT', ''); });
+  on('caiDan', 'click', function () { msg('caiTT', ''); pasteInto($('caiMa'), null, 'caiTT'); });
   on('btnCai', 'click', function () {
     if (busy) return;
-    var code = L.blobTextFrom($('caiMa').value), pw = $('caiMk').value;
-    if (!code) { msg('caiTT', 'Chưa có mã khoá. Quét mã QR trên máy tính rồi dán vào.', 'err'); return; }
+    var code = trangThaiMa(), pw = $('caiMk').value;
+    if (!$('caiMa').value.trim()) {
+      msg('caiTT', 'Ô "Mã khoá" đang trống. Bấm "Dán" rồi bấm vào bong bóng "Dán" iPhone hiện ra ' +
+        '(hoặc giữ ngón tay vào ô → Dán). Chưa sao chép thì quét mã QR khoá trên máy tính trước.', 'err');
+      return;
+    }
+    if (!code) { msg('caiTT', 'Chữ trong ô "Mã khoá" không phải mã khoá - xem dòng nhắc ngay dưới ô.', 'err'); return; }
     if (!pw) { msg('caiTT', 'Nhập mật khẩu đã đặt trên máy tính.', 'err'); return; }
     busy = true;
     msg('caiTT', 'Đang kiểm tra khoá...', '');
@@ -264,7 +298,7 @@
     var f = L.machineFromText($('tMay').value);
     if (L.machineOk(f)) $('tMay').value = f;
   });
-  on('tMayDan', 'click', function () { pasteInto($('tMay'), L.machineFromText); });
+  on('tMayDan', 'click', function () { pasteInto($('tMay'), L.machineFromText, 'tTT'); });
 
   function dangNhap() {
     return {

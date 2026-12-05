@@ -32,6 +32,8 @@
       <p>Mã này đã được khoá bằng mật khẩu bạn đặt trên máy tính.</p>
       <button type="button" id="nhanCopy" class="btn primary">Sao chép mã khoá</button>
       <p id="nhanTT" class="msg"></p>
+      <label class="lbl" for="nhanMa">Mã khoá (nếu nút trên không chép được: giữ ngón tay vào ô → Chọn tất cả → Sao chép)</label>
+      <textarea id="nhanMa" rows="3" readonly spellcheck="false"></textarea>
       <ol class="steps">
         <li>Nếu chưa cài app: bấm nút <b>Chia sẻ</b> (ô vuông có mũi tên lên) &rarr; <b>Thêm vào MH chính</b>.</li>
         <li>Mở app <b>Tạo License</b> trên màn hình chính.</li>
@@ -59,6 +61,7 @@
         <textarea id="caiMa" rows="3" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Dán mã khoá vào đây"></textarea>
         <button type="button" id="caiDan" class="btn small">Dán</button>
       </div>
+      <p id="caiMaTT" class="hint"></p>
       <label class="lbl" for="caiMk">Mật khẩu</label>
       <input id="caiMk" type="password" autocomplete="current-password">
       <button type="button" id="btnCai" class="btn primary">Cài khoá</button>

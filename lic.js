@@ -20,7 +20,7 @@
 }(typeof self !== 'undefined' ? self : this, function () {
   'use strict';
 
-  var APP_VERSION = '1.0.0';
+  var APP_VERSION = '1.0.1';
   var APP_URL = 'https://nguyennvietthanh.github.io/dt-license/';
   var PREFIX = 'DTLIC1.';
   var PRODUCT = 'dt_vach_tho_cnc';
