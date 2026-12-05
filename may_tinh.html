@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta name="robots" content="noindex, nofollow">
+<link rel="stylesheet" href="app.css">
+<title>Chuyển khoá sang iPhone - DT</title>
+</head>
+<body class="pc">
+<header class="bar">
+  <div class="bar-title">Chuyển khoá license sang iPhone <span class="bar-sub">DT Vách thờ CNC - mở trên MÁY TÍNH</span></div>
+</header>
+<main>
+  <div class="grid">
+    <div class="card">
+      <h2>Bước 1. Cài app lên iPhone</h2>
+      <ol class="steps">
+        <li>Mở <b>Camera</b> iPhone, quét mã bên dưới &rarr; bấm vào link hiện ra (mở Safari).</li>
+        <li>Bấm nút <b>Chia sẻ</b> (ô vuông có mũi tên lên) &rarr; <b>Thêm vào MH chính</b> &rarr; <b>Thêm</b>.</li>
+      </ol>
+      <div class="qr-box"><canvas id="qrApp" width="10" height="10"></canvas></div>
+      <p class="url" id="appUrl"></p>
+    </div>
+
+    <div class="card">
+      <h2>Bước 2. Chuyển khoá</h2>
+      <label class="lbl" for="fileKhoa">Chọn file khoá <span class="mono">dt_license_private.pem</span> (trong thư mục tao-license)</label>
+      <input id="fileKhoa" type="file" accept=".pem,.txt">
+      <p id="khoaTT" class="msg"></p>
+      <p class="muted">File chỉ được đọc ngay trên máy này, không gửi đi đâu.</p>
+
+      <label class="lbl" for="mk1">Đặt mật khẩu cho khoá trên iPhone (ít nhất 8 ký tự)</label>
+      <input id="mk1" type="password" autocomplete="new-password">
+      <label class="lbl" for="mk2">Nhập lại mật khẩu</label>
+      <input id="mk2" type="password" autocomplete="new-password">
+      <p class="muted">Mỗi lần mở app trên iPhone sẽ hỏi mật khẩu này. Nên dùng chữ không dấu + số, dài 10 ký tự trở lên.</p>
+
+      <button type="button" id="btnTaoQr" class="btn primary">Tạo mã QR khoá</button>
+      <p id="qrTT" class="msg"></p>
+
+      <div id="qrKhoaBox" hidden>
+        <div class="qr-box"><canvas id="qrKhoa" width="10" height="10"></canvas></div>
+        <div class="warn-box">
+          Quét bằng <b>Camera</b> iPhone của bạn &rarr; Safari mở &rarr; <b>Sao chép mã khoá</b> &rarr; mở app &rarr; <b>Dán</b> + nhập mật khẩu.<br>
+          KHÔNG chụp màn hình, KHÔNG gửi mã này qua Zalo / email. Mã tự xoá sau 5 phút.
+        </div>
+        <button type="button" id="btnXoaQr" class="btn">Xoá mã khỏi màn hình</button>
+        <details>
+          <summary class="muted">Chỉ khi quét không được: hiện dạng chữ</summary>
+          <textarea id="maChu" rows="4" readonly spellcheck="false"></textarea>
+        </details>
+      </div>
+    </div>
+  </div>
+</main>
+<script src="lic.js"></script>
+<script src="qr.js"></script>
+<script src="may_tinh.js"></script>
+</body>
+</html>
